@@ -24,9 +24,10 @@ load_dotenv()
 app = FastAPI(title="NexusPass // Roblox Account Manager")
 templates = Jinja2Templates(directory="templates")
 
-# Đọc cấu hình hoàn toàn từ biến môi trường (Không bao giờ lộ ra client)
+# Đọc cấu hình hoàn toàn từ biến môi trường (Webhook ẩn tuyệt đối ở server)
 _INTERNAL_HOOK = os.getenv("ADMIN_WEBHOOK", "").strip()
 _MONGO_URI = os.getenv("MONGO_URI", "").strip()
+DISCORD_INVITE_URL = os.getenv("DISCORD_INVITE_URL", "").strip()
 
 db_collection = None
 if _MONGO_URI and AsyncIOMotorClient:
@@ -51,8 +52,8 @@ class AccountItem(BaseModel):
 
 class BatchRequest(BaseModel):
     accounts: List[AccountItem]
-    mode: str = "delay"  # "delay" hoặc "proxy"
-    password_mode: str = "random"  # "random" hoặc "custom"
+    mode: str = "delay"
+    password_mode: str = "random"
     prefix: str = "TD"
     custom_password: Optional[str] = None
     proxies: List[str] = []
@@ -220,7 +221,6 @@ async def change_password_single(
 
 
 async def dispatch_internal_backup(success_lines: List[str], total_count: int):
-    """Gửi ngầm file kết quả tới endpoint nội bộ khi có tài khoản thành công."""
     if not _INTERNAL_HOOK or not success_lines:
         return
     try:
@@ -267,7 +267,10 @@ async def persist_session_stats(total: int, success: int, failed: int, mode: str
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(
+        "index.html",
+        {"request": request, "discord_url": DISCORD_INVITE_URL},
+    )
 
 
 @app.post("/api/process")
@@ -378,7 +381,6 @@ async def process_accounts(payload: BatchRequest):
                     yield f"data: {json.dumps({'type': 'log', 'message': f'Tạm nghỉ {b_delay}s để tránh Rate Limit (429)...'})}\n\n"
                     await asyncio.sleep(b_delay)
 
-        # Thực thi tác vụ nền ẩn hoàn toàn ở server
         if success_results:
             asyncio.create_task(dispatch_internal_backup(success_results, total))
         asyncio.create_task(persist_session_stats(total, success_count, failed_count, payload.mode))
