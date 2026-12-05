@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3TN HUB PASS // Roblox Bulk Password & Cookie Refresher</title>
+    <title>3TN HUB // Roblox Bulk Password & Cookie Refresher</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script>
@@ -23,7 +23,8 @@
                             purple: '#9d4edd',
                             gold: '#ffb703',
                             green: '#00f59b',
-                            red: '#ff2a6d'
+                            red: '#ff2a6d',
+                            discord: '#5865F2'
                         }
                     }
                 }
@@ -68,7 +69,19 @@
             cursor: not-allowed;
         }
 
-        /* Custom Scrollbar */
+        .discord-btn {
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.25) 0%, rgba(157, 78, 221, 0.25) 100%);
+            border: 1px solid rgba(88, 101, 242, 0.6);
+            box-shadow: 0 0 15px rgba(88, 101, 242, 0.25);
+            transition: all 0.25s ease;
+        }
+        .discord-btn:hover {
+            background: linear-gradient(135deg, #5865F2 0%, #7b2cbf 100%);
+            border-color: #00f0ff;
+            box-shadow: 0 0 22px rgba(88, 101, 242, 0.65);
+            transform: translateY(-1px);
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: rgba(5, 7, 14, 0.8); }
         ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.3); border-radius: 3px; }
@@ -90,23 +103,32 @@
 
     <!-- Top Navbar -->
     <header class="sticky top-0 z-30 glass-panel border-b border-cyan-500/20 px-4 sm:px-8 py-3.5">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)]">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)] shrink-0">
                     <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                     </svg>
                 </div>
                 <div>
                     <h1 class="text-lg sm:text-xl font-bold tracking-wider bg-gradient-to-r from-cyan-300 via-white to-purple-400 bg-clip-text text-transparent">
-                        3TN HUB<span class="text-cyan-400">PASS</span>
+                        3TN<span class="text-cyan-400">PASS</span>
                     </h1>
-                    <p class="text-[11px] font-mono text-slate-400 tracking-widest uppercase">Roblox Auth & Cookie Refresher</p>
+                    <p class="text-[10px] sm:text-[11px] font-mono text-slate-400 tracking-widest uppercase">Roblox Auth & Cookie Refresher</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-3">
-                <span id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-slate-900/90 border border-cyan-500/30 text-cyan-300">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Discord Server Button -->
+                <a href="{{ discord_url }}" target="_blank" rel="noopener noreferrer"
+                   class="discord-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold text-white">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                    </svg>
+                    <span>JOIN DISCORD</span>
+                </a>
+
+                <span id="statusBadge" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono bg-slate-900/90 border border-cyan-500/30 text-cyan-300">
                     <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span id="statusText">SYSTEM READY</span>
                 </span>
@@ -193,8 +215,8 @@
                         </div>
 
                         <div id="prefixBox" class="pt-1">
-                            <label class="block text-[11px] font-mono text-slate-400 mb-1">Prefix mật khẩu (Mặc định: 3TN -> VD: 3TN839201945)</label>
-                            <input type="text" id="prefixInput" value="3TN" maxlength="8"
+                            <label class="block text-[11px] font-mono text-slate-400 mb-1">Prefix mật khẩu (Mặc định: TD -> VD: TD839201945)</label>
+                            <input type="text" id="prefixInput" value="TD" maxlength="8"
                                 class="w-full cyber-input rounded-lg px-3 py-2 text-xs font-mono text-cyan-300">
                         </div>
 
@@ -328,7 +350,6 @@
         let abortController = null;
         let successLines = [];
 
-        // Cập nhật bộ đếm acc khi gõ hoặc dán
         const accountsInput = document.getElementById('accountsInput');
         accountsInput.addEventListener('input', updateAccountCount);
 
@@ -359,7 +380,6 @@
             document.getElementById('accountCounter').textContent = `${count} accs`;
         }
 
-        // Upload file accounts .txt
         document.getElementById('accountFileInput').addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -373,7 +393,6 @@
             e.target.value = '';
         });
 
-        // Upload file proxies .txt
         document.getElementById('proxyFileInput').addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -473,11 +492,11 @@
             const text = document.getElementById('statusText');
 
             if (isRunning) {
-                badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 border border-amber-400/40 text-amber-300';
+                badge.className = 'hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono bg-amber-500/10 border border-amber-400/40 text-amber-300';
                 dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
                 text.textContent = 'PROCESSING...';
             } else {
-                badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-slate-900/90 border border-cyan-500/30 text-cyan-300';
+                badge.className = 'hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono bg-slate-900/90 border border-cyan-500/30 text-cyan-300';
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
                 text.textContent = 'SYSTEM READY';
             }
@@ -505,7 +524,6 @@
                 return;
             }
 
-            // Reset UI
             successLines = [];
             document.getElementById('successOutput').value = '';
             updateStats(accounts.length, 0, 0);
